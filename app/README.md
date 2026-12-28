@@ -25,3 +25,7 @@ Then copy `app/dist/index.html` over the root `index.html` of this repository. T
 ## Adding a clip
 
 Add an entry to `clips` in `src/data.js` (image file name, post URL, alt text describing the cover), drop the cover image at the repository root, rebuild.
+
+## Note on the old files
+
+`styles.css` and `script.js` at the repository root are leftovers from the pre-React version. Nothing loads them now (the built `index.html` carries its own CSS and JS inline), so editing them changes nothing on the live site. They can be deleted.
