@@ -74,7 +74,6 @@ function Hero() {
   const reduce = useReducedMotion()
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  const cardY = useTransform(scrollYProgress, [0, 1], [0, -70])
   const textY = useTransform(scrollYProgress, [0, 1], [0, 40])
   const fade = useTransform(scrollYProgress, [0, 0.9], [1, 0.15])
 
@@ -93,7 +92,7 @@ function Hero() {
       <div className="hero-glow" aria-hidden="true" />
 
       <div className="hero-grid">
-        <motion.div style={reduce ? undefined : { y: textY, opacity: fade }}>
+        <motion.div className="hero-copy" style={reduce ? undefined : { y: textY, opacity: fade }}>
           <motion.div
             className="eyebrow"
             initial={reduce ? false : { opacity: 0, y: 12 }}
@@ -171,29 +170,6 @@ function Hero() {
             ))}
           </motion.div>
         </motion.div>
-
-        <motion.a
-          className="hero-card"
-          href={clips[1].href}
-          target="_blank"
-          rel="noopener"
-          style={reduce ? undefined : { y: cardY }}
-          initial={reduce ? false : { opacity: 0, scale: 0.94, rotate: 1.5 }}
-          animate={{ opacity: 1, scale: 1, rotate: 0 }}
-          transition={{ duration: 1, delay: 0.25, ease: EASE }}
-          whileHover={{ scale: 1.015 }}
-        >
-          <img
-            src="02.jpg"
-            width="361"
-            height="640"
-            alt='CLIVEX vertical clip: burned-in caption reading "when you finally meet the right person but at a wrong time" over a film scene'
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-          />
-          <span className="badge">Latest clip</span>
-        </motion.a>
       </div>
     </header>
   )
