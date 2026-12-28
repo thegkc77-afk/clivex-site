@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://thegkc77-afk.github.io/clivex-site/sitemap.xml
